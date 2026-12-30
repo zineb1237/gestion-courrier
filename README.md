@@ -1,6 +1,6 @@
 # Gestion des Courriers — Wilaya de la Région de Laâyoune Sakia El Hamra
 
-Application web simple, moderne et organisée développée avec **Laravel 13**, inspirée du **rapport de stage technique (DUT Génie Informatique, EST Laâyoune, 2023/2024)** portant sur la mise en place d'un système de gestion électronique des courriers (GEC) pour le bureau d'ordre de la **Wilaya de la Région de Laâyoune Sakia El Hamra**.
+Application web simple, moderne et organisée développée avec **Laravel 13**, portant sur la mise en place d'un système de gestion électronique des courriers (GEC) pour le bureau d'ordre de la **Wilaya de la Région de Laâyoune Sakia El Hamra**.
 
 Elle reprend l'ensemble des fonctionnalités décrites dans le rapport avec une **nouvelle interface en grille responsive**, un code propre et modulaire, et une base de données normalisée.
 
