@@ -1,58 +1,270 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gestion des Courriers — Wilaya de la Région de Laâyoune Sakia El Hamra
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Application web simple, moderne et organisée développée avec **Laravel 13**, inspirée du **rapport de stage technique (DUT Génie Informatique, EST Laâyoune, 2023/2024)** portant sur la mise en place d'un système de gestion électronique des courriers (GEC) pour le bureau d'ordre de la **Wilaya de la Région de Laâyoune Sakia El Hamra**.
 
-## About Laravel
+Elle reprend l'ensemble des fonctionnalités décrites dans le rapport avec une **nouvelle interface en grille responsive**, un code propre et modulaire, et une base de données normalisée.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fonctionnalités principales
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Authentification sécurisée** par nom d'utilisateur (ou e-mail), mot de passe haché (`bcrypt`) et sélection du profil d'accès (**Administrateur** / **Agent bureau d'ordre**), avec option d'affichage du mot de passe.
+- **Tableau de bord Administrateur** :
+  - Indicateurs clés (total des courriers Départ, Arrivée, total global, nombre d'utilisateurs).
+  - Graphiques interactifs (**Chart.js**) : répartition par type de courrier, répartition par division, flux Départ / Arrivée, répartition des utilisateurs par rôle.
+  - Aperçu des derniers courriers enregistrés.
+- **Gestion des Courriers Départ** :
+  - Ajout, modification, suppression (avec confirmation) et recherche rapide paginée.
+  - Champs : N° du courrier, Type, Date de départ, Division concernée, Destinataire, Objet, Observation et pièce jointe scannée (PDF, JPG, PNG).
+- **Gestion des Courriers Arrivée** :
+  - Même ergonomie que le registre Départ avec le champ spécifique **N° d'arrivée** et le libellé **Expéditeur**.
+- **Ajout rapide de référentiels** :
+  - Modales intégrées directement dans les formulaires pour ajouter un nouveau **Type de courrier** ou une nouvelle **Division**.
+- **Gestion sécurisée des pièces jointes** :
+  - Stockage privé (`storage/app/private/courriers`) accessible uniquement via une route authentifiée (`/courriers/{courrier}/download`).
+- **Recherche avancée & Impression** :
+  - Filtrage multi-critères (N° courrier, Direction, Type, Division, Plage de dates, Mot-clé).
+  - Mise en page d'impression dédiée (`@media print`) masquant la navigation et les actions.
+- **Gestion des Utilisateurs (Administrateur uniquement)** :
+  - CRUD complet (Nom, Prénom, E-mail, Nom d'utilisateur, Mot de passe, Rôle `admin` / `agent`).
+  - Protection contre la suppression de son propre compte connecté.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Matrice des privilèges
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Fonctionnalité | Administrateur | Agent Bureau d'ordre |
+|---|:---:|:---:|
+| S'authentifier / Se déconnecter | ✓ | ✓ |
+| Enregistrer un courrier (Départ / Arrivée) | ✓ | ✓ |
+| Modifier / Supprimer un courrier | ✓ | ✓ |
+| Ajouter un type ou une division | ✓ | ✓ |
+| Rechercher & Imprimer la liste | ✓ | ✓ |
+| Télécharger une pièce jointe | ✓ | ✓ |
+| Consulter le tableau de bord statistique | ✓ | — |
+| Gérer les utilisateurs et leurs rôles | ✓ | — |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Modélisation UML
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Diagramme de classes (simplifié)
 
-```bash
-composer require laravel/boost --dev
+```mermaid
+classDiagram
+    class User {
+        +int id
+        +string nom
+        +string prenom
+        +string username
+        +string email
+        +string password
+        +string role
+        +isAdmin() bool
+    }
 
-php artisan boost:install
+    class Courrier {
+        +int id
+        +string direction
+        +string numero_courrier
+        +string numero_arrivee
+        +date date_courrier
+        +string correspondant
+        +string objet
+        +text observation
+        +string fichier_path
+        +string fichier_nom_original
+    }
+
+    class TypeCourrier {
+        +int id
+        +string libelle
+    }
+
+    class Division {
+        +int id
+        +string code
+        +string nom
+    }
+
+    User "1" --> "0..*" Courrier : enregistre
+    TypeCourrier "1" --> "0..*" Courrier : classe
+    Division "1" --> "0..*" Courrier : concerne
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Diagramme de cas d'utilisation
 
-## Contributing
+```mermaid
+flowchart LR
+    Agent(["Agent Bureau d'ordre"])
+    Admin(["Administrateur"])
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+    subgraph GEC["Système de Gestion des Courriers"]
+        Auth["S'authentifier"]
+        Depart["Gérer Courriers Départ"]
+        Arrivee["Gérer Courriers Arrivée"]
+        Search["Recherche Avancée & Impression"]
+        Ref["Ajouter Types & Divisions"]
+        Dash["Tableau de bord & Statistiques"]
+        Users["Gérer les Utilisateurs"]
+    end
 
-## Code of Conduct
+    Agent --> Auth
+    Agent --> Depart
+    Agent --> Arrivee
+    Agent --> Search
+    Agent --> Ref
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+    Admin --> Agent
+    Admin --> Dash
+    Admin --> Users
+```
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Stack technique
 
-## License
+- **Backend** : PHP 8.4+, Laravel 13
+- **Base de données** : SQLite (prête à l'emploi par défaut) ou MySQL (WAMP / XAMPP / Laragon)
+- **Frontend** : Blade, CSS Grid responsive personnalisé (`public/css/app.css`), Chart.js (CDN)
+- **Tests** : PHPUnit (`tests/Feature/GestionCourrierTest.php`)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Structure du projet
+
+```text
+app/
+├── Http/
+│   ├── Controllers/
+│   │   ├── AuthController.php        # Connexion / Déconnexion par rôle
+│   │   ├── DashboardController.php   # KPI & données des graphiques (Admin)
+│   │   ├── CourrierController.php    # CRUD Départ/Arrivée, upload, recherche, types/divisions
+│   │   └── UserController.php        # CRUD Utilisateurs (Admin)
+│   └── Middleware/
+│       └── AdminMiddleware.php       # Restriction d'accès administrateur
+└── Models/
+    ├── Courrier.php
+    ├── Division.php
+    ├── TypeCourrier.php
+    └── User.php
+database/
+├── migrations/                       # Schéma SQL (users, type_courriers, divisions, courriers)
+└── seeders/DatabaseSeeder.php        # Comptes, types, divisions et courriers d'exemple
+public/css/app.css                    # Design system (grille responsive + @media print)
+resources/views/
+├── auth/login.blade.php              # Page d'authentification
+├── courriers/
+│   ├── manage.blade.php              # Interface unifiée Départ & Arrivée + modales
+│   └── search.blade.php              # Recherche avancée & impression
+├── dashboard/index.blade.php         # Tableau de bord statistique
+├── layouts/app.blade.php             # Layout principal (sidebar + topbar)
+├── partials/pagination.blade.php     # Pagination personnalisée
+└── users/index.blade.php             # Gestion des utilisateurs
+routes/web.php                        # Routes web protégées par middleware
+tests/Feature/GestionCourrierTest.php # Tests fonctionnels complets
+```
+
+---
+
+## Installation & Démarrage
+
+### 1. Cloner le dépôt
+
+```bash
+git clone https://github.com/zineb1237/gestion-courrier.git
+cd gestion-courrier
+```
+
+### 2. Installer les dépendances et configurer l'environnement
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+### 3. Configurer la base de données
+
+**Option A — SQLite (recommandé pour tester rapidement)**
+
+Créez le fichier SQLite (si inexistant) :
+
+```bash
+touch database/database.sqlite
+```
+
+*(Sous Windows PowerShell : `New-Item database/database.sqlite -ItemType File`)*
+
+**Option B — MySQL (WAMP / XAMPP)**
+
+Modifiez `.env` :
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=gestion_courrier
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Créez ensuite une base de données `gestion_courrier` dans phpMyAdmin.
+
+### 4. Exécuter les migrations et les seeders
+
+```bash
+php artisan migrate --seed
+```
+
+### 5. Lancer le serveur de développement
+
+```bash
+php artisan serve
+```
+
+Ouvrez ensuite [http://127.0.0.1:8000](http://127.0.0.1:8000) dans votre navigateur.
+
+---
+
+## Comptes de démonstration
+
+| Rôle | Nom d'utilisateur | Mot de passe | Redirection après connexion |
+|---|---|---|---|
+| **Administrateur** | `admin` | `admin1234` | `/dashboard` |
+| **Agent bureau d'ordre** | `agent` | `agent1234` | `/courriers/depart` |
+
+> **Note de sécurité** : pensez à modifier ces mots de passe avant toute mise en production.
+
+---
+
+## Lancer les tests automatisés
+
+```bash
+php artisan test
+```
+
+---
+
+## Historique des étapes (Commits Git)
+
+Le projet a été construit et poussé étape par étape :
+
+1. `chore: initial Laravel project setup` — Initialisation de Laravel 13 et du dépôt Git.
+2. `feat: database schema, models and seeders` — Migrations, modèles Eloquent, factory et jeu de données.
+3. `feat: authentication, role middleware and login screen` — Authentification, gestion des rôles et page de connexion.
+4. `feat: modern layout grid and admin dashboard with charts` — Nouvelle grille responsive, sidebar et tableau de bord Chart.js.
+5. `feat: courriers depart and arrivee CRUD with file uploads and modals` — Gestion complète des courriers Départ/Arrivée, upload/téléchargement privé et ajout rapide Types/Divisions.
+6. `feat: advanced search with print view and admin user management` — Recherche multi-critères imprimable et administration des utilisateurs.
+7. `docs: add complete French README and feature tests` — Documentation complète et tests fonctionnels PHPUnit.
+
+---
+
+## Auteures du rapport d'origine
+
+- **Mlle. ElFarissi Zineb**
+- **Mlle. Fatima Ezzahrae Baiha**
+
+**Établissement** : École Supérieure de Technologie — Laâyoune (Université Ibn Zohr, Agadir)  
+**Organisme d'accueil** : Wilaya de la Région de Laâyoune Sakia El Hamra  
+**Année universitaire** : 2023/2024
