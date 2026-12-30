@@ -60,6 +60,52 @@ class CourrierController extends Controller
         ));
     }
 
+    public function search(Request $request): View
+    {
+        $query = Courrier::with(['typeCourrier', 'division'])
+            ->orderByDesc('date_courrier')
+            ->orderByDesc('id');
+
+        if ($numero = trim((string) $request->query('numero_courrier', ''))) {
+            $query->where('numero_courrier', 'like', "%{$numero}%");
+        }
+
+        if (in_array($request->query('direction'), [Courrier::DIRECTION_DEPART, Courrier::DIRECTION_ARRIVEE], true)) {
+            $query->where('direction', $request->query('direction'));
+        }
+
+        if ($typeId = $request->query('type_courrier_id')) {
+            $query->where('type_courrier_id', $typeId);
+        }
+
+        if ($divisionId = $request->query('division_id')) {
+            $query->where('division_id', $divisionId);
+        }
+
+        if ($dateDebut = $request->query('date_debut')) {
+            $query->whereDate('date_courrier', '>=', $dateDebut);
+        }
+
+        if ($dateFin = $request->query('date_fin')) {
+            $query->whereDate('date_courrier', '<=', $dateFin);
+        }
+
+        if ($keyword = trim((string) $request->query('q', ''))) {
+            $query->where(function ($sub) use ($keyword) {
+                $sub->where('correspondant', 'like', "%{$keyword}%")
+                    ->orWhere('objet', 'like', "%{$keyword}%")
+                    ->orWhere('observation', 'like', "%{$keyword}%")
+                    ->orWhere('numero_arrivee', 'like', "%{$keyword}%");
+            });
+        }
+
+        $courriers = $query->paginate(15)->withQueryString();
+        $types = TypeCourrier::orderBy('libelle')->get();
+        $divisions = Division::orderBy('code')->get();
+
+        return view('courriers.search', compact('courriers', 'types', 'divisions'));
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $direction = $request->input('direction', Courrier::DIRECTION_DEPART);

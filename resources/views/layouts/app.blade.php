@@ -34,24 +34,24 @@
                 @endif
 
                 <div class="nav-section-label">Bureau d'ordre</div>
-                <a href="{{ Route::has('courriers.depart') ? route('courriers.depart') : '#' }}" class="nav-link {{ request()->routeIs('courriers.depart') ? 'active' : '' }}">
+                <a href="{{ route('courriers.depart') }}" class="nav-link {{ request()->routeIs('courriers.depart') ? 'active' : '' }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                     <span>Courriers Départ</span>
                 </a>
 
-                <a href="{{ Route::has('courriers.arrivee') ? route('courriers.arrivee') : '#' }}" class="nav-link {{ request()->routeIs('courriers.arrivee') ? 'active' : '' }}">
+                <a href="{{ route('courriers.arrivee') }}" class="nav-link {{ request()->routeIs('courriers.arrivee') ? 'active' : '' }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     <span>Courriers Arrivée</span>
                 </a>
 
-                <a href="{{ Route::has('courriers.search') ? route('courriers.search') : '#' }}" class="nav-link {{ request()->routeIs('courriers.search') ? 'active' : '' }}">
+                <a href="{{ route('courriers.search') }}" class="nav-link {{ request()->routeIs('courriers.search') ? 'active' : '' }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                     <span>Recherche Avancée</span>
                 </a>
 
                 @if (auth()->user()->isAdmin())
                     <div class="nav-section-label">Administration</div>
-                    <a href="{{ Route::has('users.index') ? route('users.index') : '#' }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                    <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                         <span>Utilisateurs</span>
                     </a>

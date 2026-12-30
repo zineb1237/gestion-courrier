@@ -5,8 +5,8 @@
 @section('page_subtitle', 'Synthèse et statistiques des courriers enregistrés')
 
 @section('topbar_actions')
-    <a href="{{ Route::has('courriers.depart') ? route('courriers.depart') : '#' }}" class="btn btn-depart btn-sm">+ Courrier Départ</a>
-    <a href="{{ Route::has('courriers.arrivee') ? route('courriers.arrivee') : '#' }}" class="btn btn-arrivee btn-sm">+ Courrier Arrivée</a>
+    <a href="{{ route('courriers.depart') }}" class="btn btn-depart btn-sm">+ Courrier Départ</a>
+    <a href="{{ route('courriers.arrivee') }}" class="btn btn-arrivee btn-sm">+ Courrier Arrivée</a>
 @endsection
 
 @section('content')
@@ -122,7 +122,7 @@
                 <h2 class="card-title">Derniers courriers enregistrés</h2>
                 <p class="card-subtitle">Activité récente du bureau d'ordre</p>
             </div>
-            <a href="{{ Route::has('courriers.search') ? route('courriers.search') : '#' }}" class="btn btn-secondary btn-sm">Voir tout</a>
+            <a href="{{ route('courriers.search') }}" class="btn btn-secondary btn-sm">Voir tout</a>
         </div>
         <div class="table-wrap">
             @if ($recentCourriers->isEmpty())
