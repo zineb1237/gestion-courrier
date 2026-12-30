@@ -263,7 +263,6 @@ Le projet a été construit et poussé étape par étape :
 ## Auteures du rapport d'origine
 
 - **Mlle. ElFarissi Zineb**
-- **Mlle. Fatima Ezzahrae Baiha**
 
 **Établissement** : École Supérieure de Technologie — Laâyoune (Université Ibn Zohr, Agadir)  
 **Organisme d'accueil** : Wilaya de la Région de Laâyoune Sakia El Hamra  
